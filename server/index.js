@@ -915,45 +915,194 @@ app.get("/api/invoices", (req, res) => {
   });
 });
 
-app.post("/api/invoices/generate", (req, res) => {
-  const period = req.body.period || db.meta.currentPeriod;
-  const dueDate = req.body.dueDate || `${period}-10`;
-  const active = db.members.filter((m) => m.status === "Active");
-  const existing = new Set(
-    db.invoices.filter((i) => i.period === period).map((i) => i.memberId)
-  );
+function invoiceImportKey(header) {
+  const key = normalizeHeader(header);
+  if (["unit", "unitno", "unitnumber", "flat", "flatno", "flatnumber"].includes(key)) return "unit";
+  if (["name", "member", "membername", "fullname"].includes(key)) return "name";
+  if (["amount", "total", "invoiceamount"].includes(key)) return "amount";
+  if (["maintenance"].includes(key)) return "maintenance";
+  if (["water", "watersewage"].includes(key)) return "water";
+  if (["parking"].includes(key)) return "parking";
+  if (["sinkingfund"].includes(key)) return "sinking";
+  if (["security"].includes(key)) return "security";
+  if (["other", "othercharges"].includes(key)) return "other";
+  return "";
+}
 
+function money(value) {
+  const n = Number(String(value || "").replace(/[,₹]/g, "").trim());
+  return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+}
+
+function parseInvoiceUpload(file) {
+  const decoded = decodeUploadedFile(file);
+  const name = decoded.name.toLowerCase();
+  const mime = decoded.type.toLowerCase();
+  const isCsv = name.endsWith(".csv") || mime.includes("csv");
+  const isXlsx = name.endsWith(".xlsx") || name.endsWith(".xls") || mime.includes("spreadsheet") || mime.includes("excel");
+  if (!isCsv && !isXlsx) {
+    const error = new Error("Upload an Excel (.xlsx) or CSV file");
+    error.status = 400;
+    throw error;
+  }
+  const csvText = isCsv ? decoded.buffer.toString("utf8") : xlsxToCsv(decoded.buffer);
+  const table = parseCsvText(csvText);
+  if (table.length < 2) {
+    const error = new Error("The file has no invoice rows");
+    error.status = 400;
+    throw error;
+  }
+  const map = table[0].map(invoiceImportKey);
+  if (!map.includes("unit")) {
+    const error = new Error("The first row must include a Unit column");
+    error.status = 400;
+    throw error;
+  }
+  const rows = [];
+  const errors = [];
+  table.slice(1).forEach((cells, idx) => {
+    const row = {};
+    map.forEach((key, i) => {
+      if (key) row[key] = cells[i];
+    });
+    const line = idx + 2;
+    const unit = String(row.unit || "").trim();
+    if (!unit) {
+      errors.push({ line, error: "Unit is required" });
+      return;
+    }
+    const lineItems = [
+      { label: "Maintenance", amount: money(row.maintenance) },
+      { label: "Water & Sewage", amount: money(row.water) },
+      { label: "Parking", amount: money(row.parking) },
+      { label: "Sinking Fund", amount: money(row.sinking) },
+      { label: "Security", amount: money(row.security) },
+      { label: "Other", amount: money(row.other) },
+    ].filter((item) => item.amount > 0);
+    if (!lineItems.length && money(row.amount)) {
+      lineItems.push({ label: "Maintenance", amount: money(row.amount) });
+    }
+    if (!lineItems.length) {
+      errors.push({ line, error: `Unit ${unit} has no charge amounts` });
+      return;
+    }
+    rows.push({ unit, name: String(row.name || "").trim(), lineItems, amount: sum(lineItems, "amount") });
+  });
+  return { rows, errors };
+}
+
+function defaultInvoiceLines(member) {
+  const base = member.unitType === "4BHK" ? 6200 : member.unitType === "3BHK" ? 4800 : 3600;
+  const components = (db.settings?.billing?.components || []).filter((c) => c.active !== false && Number(c.amount) > 0);
+  return [
+    { label: "Maintenance", amount: base },
+    { label: "Water & Sewage", amount: member.unitType === "2BHK" ? 340 : 460 },
+    { label: "Parking", amount: member.parking ? 400 : 0 },
+    { label: "Sinking Fund", amount: Math.round(base * 0.1) },
+    { label: "Security", amount: 250 },
+    ...components.map((c) => ({ label: c.name, amount: Number(c.amount) || 0 })),
+  ].filter((l) => l.amount > 0);
+}
+
+app.get("/api/invoices/import-template", (req, res) => {
+  const amountOf = (items, label) => items.find((item) => item.label === label)?.amount || 0;
+  const lines = ["Unit,Member,Maintenance,Water & Sewage,Parking,Sinking Fund,Security,Other"];
+  db.members.filter((m) => m.status === "Active").slice(0, 3).forEach((member) => {
+    const items = defaultInvoiceLines(member);
+    lines.push(
+      [
+        member.unit,
+        member.name,
+        amountOf(items, "Maintenance"),
+        amountOf(items, "Water & Sewage"),
+        amountOf(items, "Parking"),
+        amountOf(items, "Sinking Fund"),
+        amountOf(items, "Security"),
+        0,
+      ].map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")
+    );
+  });
+  res.setHeader("Content-Type", "text/csv; charset=utf-8");
+  res.setHeader("Content-Disposition", 'attachment; filename="deep-kiran-bill-cycle-template.csv"');
+  res.send(lines.join("\n"));
+});
+
+app.post("/api/invoices/generate", (req, res) => {
+  const cycleName = String(req.body.cycleName || "").trim();
+  const year = String(req.body.year || "").trim();
+  const billDate = req.body.billDate || "";
+  const periodStart = req.body.periodStart || "";
+  const periodEnd = req.body.periodEnd || "";
+  const dueDate = req.body.dueDate || "";
+  if (!cycleName) return res.status(400).json({ error: "Cycle name is required" });
+  if (!periodStart || !dueDate) return res.status(400).json({ error: "Period start and payment due date are required" });
+
+  const period = String(periodStart).slice(0, 7) || db.meta.currentPeriod;
+  const issuedDate = billDate || new Date().toISOString().slice(0, 10);
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const existing = new Set(db.invoices.filter((i) => i.period === period).map((i) => i.memberId));
   let created = 0;
   let seq = db.invoices.length + 1;
-  active.forEach((member) => {
-    if (existing.has(member.id)) return;
-    const base = member.unitType === "4BHK" ? 6200 : member.unitType === "3BHK" ? 4800 : 3600;
-    const components = (db.settings?.billing?.components || []).filter((c) => c.active !== false && Number(c.amount) > 0);
-    const lineItems = [
-      { label: "Maintenance", amount: base },
-      { label: "Water & Sewage", amount: member.unitType === "2BHK" ? 340 : 460 },
-      { label: "Parking", amount: member.parking ? 400 : 0 },
-      { label: "Sinking Fund", amount: Math.round(base * 0.1) },
-      { label: "Security", amount: 250 },
-      ...components.map((c) => ({ label: c.name, amount: Number(c.amount) || 0 })),
-    ].filter((l) => l.amount > 0);
+  const errors = [];
+
+  const pushInvoice = (member, lineItems) => {
+    if (!member || existing.has(member.id)) return false;
+    const items = (lineItems || []).filter((l) => l.amount > 0);
+    if (!items.length) return false;
     db.invoices.push({
       id: `INV-${String(seq++).padStart(4, "0")}`,
       memberId: member.id,
       period,
-      periodLabel: periodLabel(period),
+      periodLabel: cycleName || periodLabel(period),
       type: "Maintenance",
-      lineItems,
-      amount: sum(lineItems, "amount"),
-      issuedDate: new Date().toISOString().slice(0, 10),
+      lineItems: items,
+      amount: sum(items, "amount"),
+      issuedDate,
       dueDate,
-      status: dueDate < new Date().toISOString().slice(0, 10) ? "Overdue" : "Pending",
+      status: dueDate < todayIso ? "Overdue" : "Pending",
       reminders: 0,
+      cycleName,
+      year: year || period.slice(0, 4),
+      billDate: issuedDate,
+      periodStart,
+      periodEnd,
     });
+    existing.add(member.id);
     created++;
-  });
+    return true;
+  };
+
+  if (req.body.file?.dataUrl) {
+    let parsed;
+    try {
+      parsed = parseInvoiceUpload(req.body.file);
+    } catch (err) {
+      return res.status(err.status || 400).json({ error: err.message });
+    }
+    parsed.rows.forEach((row) => {
+      const member = db.members.find((m) => m.unit.toLowerCase() === row.unit.toLowerCase());
+      if (!member) {
+        errors.push({ unit: row.unit, error: `Unit ${row.unit} is not on the member register` });
+        return;
+      }
+      if (existing.has(member.id)) {
+        errors.push({ unit: row.unit, error: `Unit ${row.unit} already has an invoice for this cycle` });
+        return;
+      }
+      pushInvoice(member, row.lineItems);
+    });
+    errors.push(...parsed.errors);
+    if (!created) return res.status(400).json({ error: "No invoices could be created from the file", errors });
+  } else {
+    db.members.filter((m) => m.status === "Active").forEach((member) => {
+      pushInvoice(member, defaultInvoiceLines(member));
+    });
+  }
+
+  if (!db.meta.periods.includes(period)) db.meta.periods.push(period);
+  db.meta.currentPeriod = period;
   save();
-  res.json({ created, period, periodLabel: periodLabel(period) });
+  res.json({ created, period, periodLabel: cycleName || periodLabel(period), skipped: errors.length, errors });
 });
 
 app.post("/api/invoices/:id/remind", (req, res) => {

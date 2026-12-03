@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import Icon from "./Icons";
 import { Avatar, Drawer, IconButton } from "./UI";
 import { useRole } from "../RoleContext";
+import { useTheme } from "../ThemeContext";
 import { apiGet } from "../api";
 import { fmtDate, inr } from "../utils";
 import MobileTabs from "./MobileTabs";
@@ -134,6 +135,7 @@ export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
   const { role, logout } = useRole();
+  const { mode, toggle } = useTheme();
   const title = TITLES[location.pathname]
     || (location.pathname.startsWith("/users/") && location.pathname.endsWith("/edit") ? "Edit User" : "")
     || (location.pathname.startsWith("/ads/") && location.pathname.endsWith("/edit") ? "Edit Ad Campaign" : "")
@@ -360,6 +362,13 @@ export default function Layout() {
                 <Icon name="calendar" size={14} /> FY 2026–27
               </span>
             )}
+            <IconButton
+              icon={mode === "dark" ? "sun" : "moon"}
+              label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="theme-toggle"
+              size={18}
+              onClick={toggle}
+            />
             <div className="bell-wrap">
               <IconButton icon="bell" label="Notifications" className="bell" size={19} onClick={() => setNotifOpen(true)} />
               {notifItems.length > 0 && <span className="bell-count">{notifItems.length}</span>}

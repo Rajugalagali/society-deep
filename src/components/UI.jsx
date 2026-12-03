@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Icon from "./Icons";
-import { avatarColor, initials } from "../utils";
+import { avatarColor, fmtDateDMY, initials } from "../utils";
 
 /* ---------------------------------- Toast --------------------------------- */
 
@@ -306,5 +306,51 @@ export function StatCard({ label, value, sub, icon, tone = "green", spark, child
         {spark && <div className="stat-spark">{spark}</div>}
       </div>
     </div>
+  );
+}
+
+export function DateRangeModal({
+  open = true,
+  onClose,
+  onExport,
+  dates = [],
+  title = "Export",
+  subtitle = "Choose a date range. Dates show as DD-MM-YYYY on the downloaded file.",
+  copy = "Records from {from} to {to} will be exported.",
+}) {
+  const sorted = dates.map((d) => String(d || "").slice(0, 10)).filter(Boolean).sort();
+  const [from, setFrom] = useState(sorted[0] || "2025-05-01");
+  const [to, setTo] = useState(sorted[sorted.length - 1] || "2025-06-01");
+  const invalid = from && to && from > to;
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title}
+      subtitle={subtitle}
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button icon="download" onClick={() => onExport(from, to)} disabled={!from || !to || invalid}>
+            Export
+          </Button>
+        </>
+      }
+    >
+      <div className="form-grid">
+        <Field label="From date" hint={fmtDateDMY(from) || "01-05-2025"}>
+          <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+        </Field>
+        <Field label="To date" hint={fmtDateDMY(to) || "01-06-2025"}>
+          <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} min={from} />
+        </Field>
+      </div>
+      {invalid ? (
+        <p className="warning-text">From date must be on or before To date.</p>
+      ) : (
+        <p className="muted">{copy.replace("{from}", fmtDateDMY(from)).replace("{to}", fmtDateDMY(to))}</p>
+      )}
+    </Modal>
   );
 }

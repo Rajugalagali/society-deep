@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #f3f7f9;
   --surface: #ffffff;
   --surface-soft: #f0f6f8;
@@ -25,8 +26,39 @@
   --radius: 12px;
   --shadow-sm: 0 1px 2px rgba(15, 55, 70, 0.06);
   --shadow-md: 0 14px 36px rgba(15, 55, 70, 0.08);
+  --topbar-bg: rgba(243, 247, 249, 0.9);
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Outfit", Inter, sans-serif;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1c24;
+  --surface: #122833;
+  --surface-soft: #18323e;
+  --ink: #e8f4f7;
+  --ink-soft: #c3d7df;
+  --muted: #8aa3ae;
+  --line: #24414d;
+  --line-soft: #1b3340;
+  --green-950: #07343c;
+  --green-900: #0b4650;
+  --green-800: #2ec4d6;
+  --green-700: #5ad4e2;
+  --green-600: #22a0b3;
+  --green-100: #1a3d48;
+  --green-50: #14343e;
+  --amber: #f0c674;
+  --amber-bg: #3a3018;
+  --red: #f08a80;
+  --red-bg: #3a1f1d;
+  --blue: #7ec4e8;
+  --blue-bg: #173445;
+  --violet: #a9b6ea;
+  --violet-bg: #242a48;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.32);
+  --topbar-bg: rgba(11, 28, 36, 0.88);
 }
 
 * {
@@ -396,7 +428,7 @@ button {
   gap: 18px;
   height: 70px;
   padding: 0 32px;
-  background: rgba(243, 247, 249, 0.9);
+  background: var(--topbar-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -489,6 +521,7 @@ button {
   white-space: nowrap;
 }
 
+.theme-toggle,
 .bell {
   position: relative;
   color: var(--ink-soft);
@@ -1849,6 +1882,74 @@ button {
 
 .modal-lg {
   max-width: 640px;
+}
+
+.modal-cycle {
+  max-width: 460px;
+  border-radius: 24px;
+}
+
+.modal-cycle .modal-head {
+  padding: 22px 24px 0;
+}
+
+.modal-cycle .modal-head h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.modal-cycle .modal-head p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.modal-cycle .modal-body {
+  padding: 18px 24px 8px;
+}
+
+.modal-cycle .modal-foot {
+  background: transparent;
+  border-top: none;
+  padding: 8px 24px 22px;
+}
+
+.modal-cycle .modal-foot .btn:first-child:not(:only-child) {
+  margin-right: 0;
+}
+
+.modal-cycle .btn {
+  border-radius: 999px;
+  height: 40px;
+  padding: 0 18px;
+  font-weight: 600;
+}
+
+.modal-cycle .btn-outline {
+  background: #fff;
+  color: var(--ink-soft);
+}
+
+.bill-cycle {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bill-cycle .field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bill-cycle .input {
+  height: 42px;
+  border-radius: 12px;
+}
+
+.bill-cycle .import-excel {
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
 }
 
 @keyframes modalIn {
@@ -5523,7 +5624,7 @@ button {
   gap: 5px;
   min-height: 130px;
   padding: 13px;
-  border: 1px solid var(--line);
+  border: 1.5px solid #6b8190;
   border-radius: 12px;
   background: var(--surface);
   text-align: left;
@@ -5534,7 +5635,7 @@ button {
 .parking-slot:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: #cfdbd3;
+  border-color: #10283a;
 }
 
 .parking-slot .badge {
@@ -5543,13 +5644,14 @@ button {
 }
 
 .slot-allotted {
-  border-color: #cfe4d6;
-  background: linear-gradient(160deg, #f4faf5, #ffffff);
+  border-color: #3d5668;
+  background: var(--green-50);
 }
 
 .slot-vacant {
   border-style: dashed;
-  background: #fbfcfa;
+  border-color: #6b8190;
+  background: var(--surface-soft);
 }
 
 .slot-vacant .slot-code {
@@ -5557,6 +5659,7 @@ button {
 }
 
 .slot-visitor {
+  border-color: #6b8190;
   background: var(--surface-soft);
 }
 
@@ -5584,11 +5687,11 @@ button {
   margin-top: auto;
   font-size: 10px;
   letter-spacing: 0.03em;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 2px 6px;
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .parking-slot.is-mine {
@@ -12224,5 +12327,80 @@ button {
 
   .toast-stack {
     bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+.theme-choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profile-theme-copy {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.theme-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.theme-choice-btn strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.theme-choice-btn span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.theme-choice-btn.on {
+  border-color: var(--green-600);
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+html[data-theme="dark"] .parking-slot,
+html[data-theme="dark"] .slot-allotted,
+html[data-theme="dark"] .slot-vacant,
+html[data-theme="dark"] .slot-visitor {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-color: #8aa3ae;
+}
+
+html[data-theme="dark"] .parking-slot:hover {
+  border-color: #e8f4f7;
+}
+
+html[data-theme="dark"] .parking-slot strong,
+html[data-theme="dark"] .slot-code,
+html[data-theme="dark"] .slot-vacant .slot-code,
+html[data-theme="dark"] .slot-plate {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .slot-meta {
+  color: var(--ink-soft);
+}
+
+html[data-theme="dark"] .slot-plate {
+  background: var(--surface);
+}
+
+@media (max-width: 620px) {
+  .theme-choice {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

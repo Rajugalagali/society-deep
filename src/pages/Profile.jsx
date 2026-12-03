@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { apiSend } from "../api";
 import { useFetch } from "../utils";
 import { useRole } from "../RoleContext";
+import { useTheme } from "../ThemeContext";
 import Icon from "../components/Icons";
 import { Avatar, Button, Card, Field, Input, LoadingBlock, PageHeader, useToast } from "../components/UI";
 
@@ -27,6 +28,7 @@ export default function Profile() {
   const toast = useToast();
   const location = useLocation();
   const { role, updateProfile } = useRole();
+  const { preference, setPreference } = useTheme();
   const { data, loading, reload } = useFetch("/api/profile");
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -206,6 +208,32 @@ export default function Profile() {
               <span>{(data.access || role.label || "Society admin access").toUpperCase()}</span>
             </div>
           </div>
+        </div>
+      </Card>
+
+      <Card className="profile-card">
+        <div className="profile-card-head">
+          <span className="profile-card-icon is-green"><Icon name="sun" size={16} /></span>
+          <h2>Appearance</h2>
+        </div>
+        <p className="profile-theme-copy">Choose how Deep-Kiran looks on this device. Auto follows your system setting.</p>
+        <div className="theme-choice">
+          {[
+            { key: "light", icon: "sun", label: "Light", hint: "Bright console" },
+            { key: "dark", icon: "moon", label: "Dark", hint: "Low-light console" },
+            { key: "auto", icon: "settings", label: "Auto", hint: "Match system" },
+          ].map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              className={`theme-choice-btn ${preference === opt.key ? "on" : ""}`}
+              onClick={() => setPreference(opt.key)}
+            >
+              <Icon name={opt.icon} size={16} />
+              <strong>{opt.label}</strong>
+              <span>{opt.hint}</span>
+            </button>
+          ))}
         </div>
       </Card>
 

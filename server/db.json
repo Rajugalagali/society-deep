@@ -11856,6 +11856,2713 @@
       "dueDate": "2026-10-10",
       "status": "Pending",
       "reminders": 1
+    },
+    {
+      "id": "INV-0333",
+      "memberId": "M-1057",
+      "period": "2026-10",
+      "periodLabel": "Oct 2026",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-23",
+      "dueDate": "2026-11-10",
+      "status": "Overdue",
+      "reminders": 0
+    },
+    {
+      "id": "INV-0334",
+      "memberId": "M-1001",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0335",
+      "memberId": "M-1002",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0336",
+      "memberId": "M-1003",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0337",
+      "memberId": "M-1004",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 7835,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0338",
+      "memberId": "M-1005",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0339",
+      "memberId": "M-1006",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0340",
+      "memberId": "M-1007",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 4855,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0341",
+      "memberId": "M-1008",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6295,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0342",
+      "memberId": "M-1009",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6295,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0343",
+      "memberId": "M-1010",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0344",
+      "memberId": "M-1011",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 4855,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0345",
+      "memberId": "M-1012",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0346",
+      "memberId": "M-1013",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0347",
+      "memberId": "M-1014",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0348",
+      "memberId": "M-1015",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0349",
+      "memberId": "M-1016",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0350",
+      "memberId": "M-1017",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0351",
+      "memberId": "M-1018",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0352",
+      "memberId": "M-1020",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0353",
+      "memberId": "M-1021",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0354",
+      "memberId": "M-1022",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0355",
+      "memberId": "M-1023",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0356",
+      "memberId": "M-1024",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0357",
+      "memberId": "M-1025",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0358",
+      "memberId": "M-1026",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0359",
+      "memberId": "M-1027",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0360",
+      "memberId": "M-1029",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0361",
+      "memberId": "M-1030",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6295,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0362",
+      "memberId": "M-1031",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 4855,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0363",
+      "memberId": "M-1032",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0364",
+      "memberId": "M-1033",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 4855,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0365",
+      "memberId": "M-1034",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0366",
+      "memberId": "M-1035",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 4855,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0367",
+      "memberId": "M-1036",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6295,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0368",
+      "memberId": "M-1037",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 7835,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0369",
+      "memberId": "M-1038",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0370",
+      "memberId": "M-1039",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0371",
+      "memberId": "M-1040",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0372",
+      "memberId": "M-1041",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 4855,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0373",
+      "memberId": "M-1042",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0374",
+      "memberId": "M-1043",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0375",
+      "memberId": "M-1044",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0376",
+      "memberId": "M-1045",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0377",
+      "memberId": "M-1046",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0378",
+      "memberId": "M-1047",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 7835,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0379",
+      "memberId": "M-1048",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0380",
+      "memberId": "M-1049",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0381",
+      "memberId": "M-1050",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0382",
+      "memberId": "M-1051",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 6695,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0383",
+      "memberId": "M-1052",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 4855,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0384",
+      "memberId": "M-1053",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0385",
+      "memberId": "M-1054",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 4855,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0386",
+      "memberId": "M-1055",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0387",
+      "memberId": "M-1056",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 6200
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 620
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 8235,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0388",
+      "memberId": "M-1057",
+      "period": "2026-11",
+      "periodLabel": "November 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        },
+        {
+          "label": "Lift AMC contribution",
+          "amount": 180
+        },
+        {
+          "label": "Clubhouse upkeep",
+          "amount": 125
+        }
+      ],
+      "amount": 5255,
+      "issuedDate": "2026-11-01",
+      "dueDate": "2026-12-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "November 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-11-01",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "id": "INV-0389",
+      "memberId": "M-1057",
+      "period": "2026-12",
+      "periodLabel": "Dec 2026 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 100
+        }
+      ],
+      "amount": 100,
+      "issuedDate": "2026-12-01",
+      "dueDate": "2027-01-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "Dec 2026 Maintenance",
+      "year": "2026",
+      "billDate": "2026-12-01",
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31"
+    },
+    {
+      "id": "INV-0390",
+      "memberId": "M-1001",
+      "period": "2027-01",
+      "periodLabel": "Jan 2027 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        }
+      ],
+      "amount": 4950,
+      "issuedDate": "2027-01-01",
+      "dueDate": "2027-02-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "Jan 2027 Maintenance",
+      "year": "2027",
+      "billDate": "2027-01-01",
+      "periodStart": "2027-01-01",
+      "periodEnd": "2027-01-31"
+    },
+    {
+      "id": "INV-0391",
+      "memberId": "M-1002",
+      "period": "2027-01",
+      "periodLabel": "Jan 2027 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 3600
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 340
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 360
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        }
+      ],
+      "amount": 4950,
+      "issuedDate": "2027-01-01",
+      "dueDate": "2027-02-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "Jan 2027 Maintenance",
+      "year": "2027",
+      "billDate": "2027-01-01",
+      "periodStart": "2027-01-01",
+      "periodEnd": "2027-01-31"
+    },
+    {
+      "id": "INV-0392",
+      "memberId": "M-1003",
+      "period": "2027-01",
+      "periodLabel": "Jan 2027 Maintenance",
+      "type": "Maintenance",
+      "lineItems": [
+        {
+          "label": "Maintenance",
+          "amount": 4800
+        },
+        {
+          "label": "Water & Sewage",
+          "amount": 460
+        },
+        {
+          "label": "Parking",
+          "amount": 400
+        },
+        {
+          "label": "Sinking Fund",
+          "amount": 480
+        },
+        {
+          "label": "Security",
+          "amount": 250
+        }
+      ],
+      "amount": 6390,
+      "issuedDate": "2027-01-01",
+      "dueDate": "2027-02-05",
+      "status": "Pending",
+      "reminders": 0,
+      "cycleName": "Jan 2027 Maintenance",
+      "year": "2027",
+      "billDate": "2027-01-01",
+      "periodStart": "2027-01-01",
+      "periodEnd": "2027-01-31"
     }
   ],
   "payments": [
@@ -11917,7 +14624,13 @@
       "method": "Net Banking",
       "date": "2026-10-15",
       "reference": "TXN204836",
-      "status": "Success"
+      "status": "Success",
+      "receiptUrl": "/uploads/PAY-0006-receipt.pdf",
+      "receiptName": "TXN204836-receipt.pdf",
+      "receiptId": "DOC-1795361222166-fgmy",
+      "receiptMime": "application/pdf",
+      "receiptHtmlUrl": "/uploads/PAY-0006-receipt.html",
+      "receiptIssuedAt": "2026-11-22T15:27:02.166Z"
     },
     {
       "id": "PAY-0007",
@@ -14883,7 +17596,7 @@
       "receiptId": "DOC-1794764375321-djp4",
       "receiptMime": "application/pdf",
       "receiptHtmlUrl": "/uploads/PAY-0302-receipt.html",
-      "receiptIssuedAt": "2026-11-15T17:39:35.321Z"
+      "receiptIssuedAt": "2026-11-22T15:14:36.490Z"
     },
     {
       "id": "PAY-0303",
@@ -18994,9 +21707,12 @@
       "2026-07",
       "2026-08",
       "2026-09",
-      "2026-10"
+      "2026-10",
+      "2026-11",
+      "2026-12",
+      "2027-01"
     ],
-    "currentPeriod": "2026-10",
+    "currentPeriod": "2027-01",
     "methods": [
       "UPI",
       "Net Banking",
@@ -19811,219 +22527,234 @@
   ],
   "documents": [
     {
+      "id": "DOC-1795361222166-fgmy",
+      "name": "Payment receipt TXN204836 — Arjun Chopra",
+      "category": "Receipts",
+      "size": "726 B",
+      "bytes": 726,
+      "updatedAt": "2026-10-15",
+      "access": "All members",
+      "uploadedBy": "Billing desk",
+      "type": "pdf",
+      "mime": "application/pdf",
+      "fileName": "Payment receipt TXN204836 — Arjun Chopra.pdf",
+      "url": "/uploads/DOC-1795361222166-fgmy-Payment_receipt_TXN204836___Arjun_Chopra.pdf",
+      "paymentId": "PAY-0006"
+    },
+    {
       "id": "DOC-1794764375321-djp4",
       "name": "Payment receipt UB-0002255 — Aarav Bhat",
       "category": "Receipts",
-      "size": "2 KB",
-      "bytes": 2525,
+      "size": "725 B",
+      "bytes": 725,
       "updatedAt": "2026-11-16",
       "access": "All members",
       "uploadedBy": "Billing desk",
       "type": "pdf",
       "mime": "application/pdf",
-      "fileName": "UB-0002255-receipt.pdf",
-      "url": "/uploads/PAY-0302-receipt.pdf",
+      "fileName": "Payment receipt UB-0002255 — Aarav Bhat.pdf",
+      "url": "/uploads/DOC-1794764375321-djp4-Payment_receipt_UB-0002255___Aarav_Bhat.pdf",
       "paymentId": "PAY-0302"
     },
     {
       "id": "DOC-1794763978491-8up2",
       "name": "Payment receipt UPI333741 — Priya Shetty",
       "category": "Receipts",
-      "size": "2 KB",
-      "bytes": 2518,
+      "size": "726 B",
+      "bytes": 726,
       "updatedAt": "2026-11-15",
       "access": "All members",
       "uploadedBy": "Billing desk",
       "type": "pdf",
       "mime": "application/pdf",
-      "fileName": "UPI333741-receipt.pdf",
-      "url": "/uploads/PAY-0307-receipt.pdf",
+      "fileName": "Payment receipt UPI333741 — Priya Shetty.pdf",
+      "url": "/uploads/DOC-1794763978491-8up2-Payment_receipt_UPI333741___Priya_Shetty.pdf",
       "paymentId": "PAY-0307"
     },
     {
       "id": "DOC-1794763553279-sjjx",
       "name": "Payment receipt UPI998153 — Varun Reddy",
       "category": "Receipts",
-      "size": "2 KB",
-      "bytes": 2517,
+      "size": "725 B",
+      "bytes": 725,
       "updatedAt": "2026-11-15",
       "access": "All members",
       "uploadedBy": "Billing desk",
       "type": "pdf",
       "mime": "application/pdf",
-      "fileName": "UPI998153-receipt.pdf",
-      "url": "/uploads/PAY-0305-receipt.pdf",
+      "fileName": "Payment receipt UPI998153 — Varun Reddy.pdf",
+      "url": "/uploads/DOC-1794763553279-sjjx-Payment_receipt_UPI998153___Varun_Reddy.pdf",
       "paymentId": "PAY-0305"
     },
     {
       "id": "DOC-1794763519022-xbnc",
       "name": "Payment receipt UPI487549 — Manish Nair",
       "category": "Receipts",
-      "size": "1019 B",
-      "bytes": 1019,
+      "size": "725 B",
+      "bytes": 725,
       "updatedAt": "2026-11-15",
       "access": "All members",
       "uploadedBy": "Billing desk",
       "type": "pdf",
       "mime": "application/pdf",
-      "fileName": "UPI487549-receipt.pdf",
-      "url": "/uploads/PAY-0306-receipt.pdf",
+      "fileName": "Payment receipt UPI487549 — Manish Nair.pdf",
+      "url": "/uploads/DOC-1794763519022-xbnc-Payment_receipt_UPI487549___Manish_Nair.pdf",
       "paymentId": "PAY-0306"
     },
     {
       "id": "DOC-1794761974871-5itv",
       "name": "Cash receipt RCPT777614 — Rajat Joshi",
       "category": "Receipts",
-      "size": "33 B",
-      "bytes": 33,
+      "size": "721 B",
+      "bytes": 721,
       "updatedAt": "2026-11-15",
       "access": "Committee",
       "uploadedBy": "Cash desk",
       "type": "pdf",
       "mime": "application/pdf",
-      "fileName": "cash-slip.pdf",
-      "url": "/uploads/1794761974870-0arbdz-cash-slip.pdf",
+      "fileName": "Cash receipt RCPT777614 — Rajat Joshi.pdf",
+      "url": "/uploads/DOC-1794761974871-5itv-Cash_receipt_RCPT777614___Rajat_Joshi.pdf",
       "paymentId": "PAY-0304"
     },
     {
       "id": "DOC-1794761588498-fbn2",
       "name": "Cash receipt RCPT720007 — Gaurav Iyer",
       "category": "Receipts",
-      "size": "1 KB",
-      "bytes": 1027,
+      "size": "721 B",
+      "bytes": 721,
       "updatedAt": "2026-11-15",
       "access": "Committee",
       "uploadedBy": "Cash desk",
       "type": "pdf",
       "mime": "application/pdf",
-      "fileName": "RCPT720007-cash-receipt.pdf",
-      "url": "/uploads/PAY-0303-cash-receipt.pdf",
+      "fileName": "Cash receipt RCPT720007 — Gaurav Iyer.pdf",
+      "url": "/uploads/DOC-1794761588498-fbn2-Cash_receipt_RCPT720007___Gaurav_Iyer.pdf",
       "paymentId": "PAY-0303"
     },
     {
       "id": "DOC-1794587107961",
       "name": "Test upload from API (edited)",
       "category": "Compliance",
-      "size": "708 B",
-      "bytes": 708,
+      "size": "719 B",
+      "bytes": 719,
       "updatedAt": "2026-11-13",
       "access": "All members",
       "uploadedBy": "Aarav Sharma",
       "type": "pdf",
       "mime": "application/pdf",
-      "fileName": "test-upload.pdf",
-      "url": "/uploads/1794587107960-5nmo37-test-upload.pdf"
+      "fileName": "Test upload from API (edited).pdf",
+      "url": "/uploads/DOC-1794587107961-Test_upload_from_API__edited_.pdf"
     },
     {
       "id": "DOC-9",
       "name": "7est",
       "category": "Legal",
-      "size": "678 B",
+      "size": "685 B",
       "updatedAt": "2026-11-12",
       "access": "Committee",
       "uploadedBy": "Aarav Sharma",
       "type": "pdf",
       "mime": "application/pdf",
       "fileName": "7est.pdf",
-      "bytes": 678,
+      "bytes": 685,
       "url": "/uploads/DOC-9-7est.pdf"
     },
     {
       "id": "DOC-1",
       "name": "Society registration certificate",
       "category": "Legal",
-      "size": "708 B",
+      "size": "715 B",
       "updatedAt": "2026-04-12",
       "access": "All members",
       "uploadedBy": "Aarav Sharma",
       "type": "pdf",
       "mime": "application/pdf",
       "fileName": "Society registration certificate.pdf",
-      "bytes": 708,
+      "bytes": 715,
       "url": "/uploads/DOC-1-Society_registration_certificate.pdf"
     },
     {
       "id": "DOC-2",
       "name": "Audited financial statements FY 2025-26",
       "category": "Financial",
-      "size": "719 B",
+      "size": "726 B",
       "updatedAt": "2026-09-28",
       "access": "All members",
       "uploadedBy": "Nikhil Desai",
       "type": "pdf",
       "mime": "application/pdf",
       "fileName": "Audited financial statements FY 2025-26.pdf",
-      "bytes": 719,
+      "bytes": 726,
       "url": "/uploads/DOC-2-Audited_financial_statements_FY_2025-26.pdf"
     },
     {
       "id": "DOC-3",
       "name": "AGM minutes — September 2026",
       "category": "Meetings",
-      "size": "707 B",
+      "size": "714 B",
       "updatedAt": "2026-09-16",
       "access": "All members",
       "uploadedBy": "Meera Iyer",
       "type": "pdf",
       "mime": "application/pdf",
       "fileName": "AGM minutes — September 2026.pdf",
-      "bytes": 707,
+      "bytes": 714,
       "url": "/uploads/DOC-3-AGM_minutes___September_2026.pdf"
     },
     {
       "id": "DOC-4",
       "name": "Property insurance policy 2026-27",
       "category": "Insurance",
-      "size": "711 B",
+      "size": "718 B",
       "updatedAt": "2026-07-01",
       "access": "Committee",
       "uploadedBy": "Aarav Sharma",
       "type": "pdf",
       "mime": "application/pdf",
       "fileName": "Property insurance policy 2026-27.pdf",
-      "bytes": 711,
+      "bytes": 718,
       "url": "/uploads/DOC-4-Property_insurance_policy_2026-27.pdf"
     },
     {
       "id": "DOC-5",
       "name": "Lift AMC contract — Otis",
       "category": "Vendor",
-      "size": "699 B",
+      "size": "706 B",
       "updatedAt": "2026-03-31",
       "access": "Committee",
       "uploadedBy": "Ramesh Pawar",
       "type": "pdf",
       "mime": "application/pdf",
       "fileName": "Lift AMC contract — Otis.pdf",
-      "bytes": 699,
+      "bytes": 706,
       "url": "/uploads/DOC-5-Lift_AMC_contract___Otis.pdf"
     },
     {
       "id": "DOC-6",
       "name": "Society bye-laws (amended 2024)",
       "category": "Legal",
-      "size": "709 B",
+      "size": "716 B",
       "updatedAt": "2024-11-20",
       "access": "All members",
       "uploadedBy": "Aarav Sharma",
       "type": "pdf",
       "mime": "application/pdf",
       "fileName": "Society bye-laws (amended 2024).pdf",
-      "bytes": 709,
+      "bytes": 716,
       "url": "/uploads/DOC-6-Society_bye-laws__amended_2024_.pdf"
     },
     {
       "id": "DOC-7",
       "name": "Fire safety audit report",
       "category": "Compliance",
-      "size": "703 B",
+      "size": "710 B",
       "updatedAt": "2026-08-22",
       "access": "Committee",
       "uploadedBy": "Ravi Kadam",
       "type": "pdf",
       "mime": "application/pdf",
       "fileName": "Fire safety audit report.pdf",
-      "bytes": 703,
+      "bytes": 710,
       "url": "/uploads/DOC-7-Fire_safety_audit_report.pdf"
     },
     {
@@ -22198,6 +24929,86 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "AUD-1795419265708",
+      "at": "2026-11-23T07:34:25.708Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Invoices generated",
+      "entity": "generate",
+      "detail": "POST /api/invoices/generate",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1795419118209",
+      "at": "2026-11-23T07:31:58.209Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Invoices generated",
+      "entity": "generate",
+      "detail": "POST /api/invoices/generate",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1795419117367",
+      "at": "2026-11-23T07:31:57.367Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Invoices generated",
+      "entity": "generate",
+      "detail": "POST /api/invoices/generate",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1795419105641",
+      "at": "2026-11-23T07:31:45.641Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Invoices generated",
+      "entity": "generate",
+      "detail": "POST /api/invoices/generate",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1795417679059",
+      "at": "2026-11-23T07:07:59.059Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Invoices generated",
+      "entity": "generate",
+      "detail": "POST /api/invoices/generate",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1795249615233",
+      "at": "2026-11-21T08:26:55.233Z",
+      "actor": "Console user",
+      "role": "Signed-in user",
+      "action": "Notification template updated",
+      "entity": "NT-chat",
+      "detail": "PATCH /api/notification-templates/NT-chat",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1795249614029",
+      "at": "2026-11-21T08:26:54.029Z",
+      "actor": "Console user",
+      "role": "Signed-in user",
+      "action": "Notification template updated",
+      "entity": "NT-chat",
+      "detail": "PATCH /api/notification-templates/NT-chat",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1795249613796",
+      "at": "2026-11-21T08:26:53.796Z",
+      "actor": "Console user",
+      "role": "Signed-in user",
+      "action": "Notification template updated",
+      "entity": "NT-chat",
+      "detail": "PATCH /api/notification-templates/NT-chat",
+      "ip": "127.0.0.1"
+    },
     {
       "id": "AUD-1795166974835",
       "at": "2026-11-20T09:29:34.835Z",

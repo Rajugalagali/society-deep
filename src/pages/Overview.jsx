@@ -77,7 +77,7 @@ export default function Overview() {
           Export summary
         </Button>
         <Button icon="plus" onClick={() => navigate("/billing?generate=1")}>
-          Generate invoices
+          Create bill cycle
         </Button>
       </PageHeader>
 

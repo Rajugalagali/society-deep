@@ -23,7 +23,11 @@ export async function apiSend(path, body, method = "POST") {
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Request failed");
+  if (!res.ok) {
+    const err = new Error(data.error || "Request failed");
+    err.errors = data.errors;
+    throw err;
+  }
   return data;
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { downloadCsv, fmtDate, inr, useFetch } from "../utils";
-import { apiSend, downloadPaymentReceipt } from "../api";
+import { downloadCsv, fmtDate, fmtDateDMY, inr, useFetch } from "../utils";
+import { apiGet, apiSend, downloadPaymentReceipt } from "../api";
 import { useRole } from "../RoleContext";
 import Icon from "../components/Icons";
 import {
@@ -9,6 +9,7 @@ import {
   Badge,
   Button,
   Card,
+  DateRangeModal,
   EmptyState,
   Field,
   IconButton,
@@ -38,6 +39,7 @@ export default function Billing() {
   const [genOpen, setGenOpen] = useState(!isMember && params.get("generate") === "1");
   const [invoice, setInvoice] = useState(null);
   const [page, setPage] = useState(0);
+  const [exportOpen, setExportOpen] = useState(false);
   const toast = useToast();
 
   const { data, loading, reload } = useFetch(`/api/invoices?period=${period}&search=${encodeURIComponent(search)}`);
@@ -85,21 +87,35 @@ export default function Billing() {
     }
   };
 
-  const exportInvoices = () => {
-    if (!invoices.length) return;
+  const invoiceDate = (inv) => String(inv.issuedDate || inv.dueDate || "").slice(0, 10);
+
+  const exportInvoices = (from, to, rows) => {
+    const list = (rows || invoices).filter((inv) => {
+      const d = invoiceDate(inv);
+      if (!d) return false;
+      if (from && d < from) return false;
+      if (to && d > to) return false;
+      return true;
+    });
+    if (!list.length) {
+      toast("No invoices in that date range", "error");
+      return false;
+    }
     downloadCsv(
-      `deep-kiran-invoices-${period}.csv`,
-      invoices.map((i) => ({
+      `deep-kiran-invoices-${fmtDateDMY(from)}-to-${fmtDateDMY(to)}.csv`,
+      list.map((i) => ({
         Invoice: i.id,
         Member: i.memberName,
         Unit: i.unit,
         Period: i.periodLabel,
-        "Due date": i.dueDate,
+        "Issued date": fmtDateDMY(i.issuedDate),
+        "Due date": fmtDateDMY(i.dueDate),
         Amount: i.amount,
         Status: i.status,
       }))
     );
-    toast("Invoice list exported");
+    toast(`Exported ${list.length} invoice${list.length === 1 ? "" : "s"}`);
+    return true;
   };
 
   return (
@@ -109,7 +125,7 @@ export default function Billing() {
         title={isMember ? "My invoices" : "Maintenance billing"}
         description={isMember ? "View your maintenance bills, pay outstanding dues and download receipts." : "Generate monthly maintenance bills, dispatch them to members and track settlement in one place."}
       >
-        <Button variant="outline" icon="download" onClick={exportInvoices}>Export</Button>
+        <Button variant="outline" icon="download" onClick={() => setExportOpen(true)}>Export Invoice</Button>
         {isMember ? (
           <Button
             icon="wallet"
@@ -122,7 +138,7 @@ export default function Billing() {
             Record payment
           </Button>
         ) : (
-          <Button icon="plus" onClick={() => setGenOpen(true)}>Generate invoices</Button>
+          <Button icon="plus" onClick={() => setGenOpen(true)}>Create bill cycle</Button>
         )}
       </PageHeader>
 
@@ -258,7 +274,33 @@ export default function Billing() {
         )}
       </Card>
 
-      {!isMember && <GenerateModal open={genOpen} onClose={closeGenerate} periods={data?.periods || []} onDone={() => { reload(true); closeGenerate(); }} />}
+      {exportOpen && (
+        <DateRangeModal
+          dates={all.map((i) => i.issuedDate || i.dueDate)}
+          title="Export invoices"
+          copy="Invoices issued from {from} to {to} will be exported."
+          onClose={() => setExportOpen(false)}
+          onExport={async (from, to) => {
+            try {
+              const data = await apiGet("/api/invoices?period=All");
+              if (exportInvoices(from, to, data.invoices || [])) setExportOpen(false);
+            } catch (err) {
+              toast(err.message, "error");
+            }
+          }}
+        />
+      )}
+      {!isMember && (
+        <GenerateModal
+          open={genOpen}
+          onClose={closeGenerate}
+          onDone={(nextPeriod) => {
+            if (nextPeriod) setPeriod(nextPeriod);
+            reload(true);
+            closeGenerate();
+          }}
+        />
+      )}
       {invoice && (
         <InvoiceModal
           invoice={invoice}
@@ -277,24 +319,93 @@ export default function Billing() {
   );
 }
 
-function GenerateModal({ open, onClose, periods, onDone }) {
+function lastIsoDay(year, month) {
+  const d = new Date(Number(year), Number(month), 0);
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+function GenerateModal({ open, onClose, onDone }) {
   const toast = useToast();
-  const [period, setPeriod] = useState("2026-10");
-  const [due, setDue] = useState("2026-10-31");
+  const fileRef = useRef(null);
+  const [form, setForm] = useState({
+    cycleName: "",
+    year: "2026",
+    billDate: "2026-12-01",
+    periodStart: "2026-12-01",
+    periodEnd: "2026-12-31",
+    dueDate: "2027-01-05",
+  });
+  const [file, setFile] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [errors, setErrors] = useState([]);
 
   useEffect(() => {
-    setDue(`${period}-28`);
-  }, [period]);
+    if (!open) return;
+    setFile(null);
+    setErrors([]);
+    setForm({
+      cycleName: "",
+      year: "2026",
+      billDate: "2026-12-01",
+      periodStart: "2026-12-01",
+      periodEnd: "2026-12-31",
+      dueDate: "2027-01-05",
+    });
+  }, [open]);
+
+  const update = (key) => (e) => {
+    const value = e.target.value;
+    setForm((f) => {
+      if (key === "year") {
+        const shift = (iso) => (iso ? `${value}${iso.slice(4)}` : iso);
+        return {
+          ...f,
+          year: value,
+          billDate: shift(f.billDate),
+          periodStart: shift(f.periodStart),
+          periodEnd: lastIsoDay(value, Number((f.periodStart || "2026-11-01").slice(5, 7))),
+          dueDate: shift(f.dueDate),
+        };
+      }
+      if (key === "periodStart" && value) {
+        const [y, m] = value.split("-");
+        return { ...f, periodStart: value, year: y || f.year, periodEnd: lastIsoDay(y, m) };
+      }
+      return { ...f, [key]: value };
+    });
+  };
+
+  const pickFile = (picked) => {
+    if (!picked) return;
+    const name = picked.name.toLowerCase();
+    const ok = name.endsWith(".xlsx") || name.endsWith(".xls") || name.endsWith(".csv")
+      || ["application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "text/csv"].includes(picked.type);
+    if (!ok) return toast("Upload an Excel (.xlsx) or CSV file", "error");
+    if (picked.size > 5 * 1024 * 1024) return toast("File must be 5 MB or smaller", "error");
+    const reader = new FileReader();
+    reader.onload = () => setFile({ name: picked.name, type: picked.type, size: picked.size, dataUrl: reader.result });
+    reader.onerror = () => toast("Could not read that file", "error");
+    reader.readAsDataURL(picked);
+  };
 
   const submit = async () => {
+    if (!form.cycleName.trim()) return toast("Enter a cycle name", "error");
+    if (!form.periodStart || !form.dueDate) return toast("Period start and payment due date are required", "error");
     setSaving(true);
+    setErrors([]);
     try {
-      const res = await apiSend("/api/invoices/generate", { period, dueDate: due });
-      toast(res.created ? `${res.created} invoices generated for ${res.periodLabel}` : `All active members already billed for ${res.periodLabel}`);
-      onDone();
+      const payload = { ...form };
+      if (file) payload.file = file;
+      const res = await apiSend("/api/invoices/generate", payload);
+      const extra = res.skipped ? ` · ${res.skipped} skipped` : "";
+      toast(res.created ? `${res.created} invoices generated for ${res.periodLabel}${extra}` : `All active members already billed for ${res.periodLabel}`);
+      if (res.created) onDone(res.period);
+      else if (res.errors?.length) setErrors(res.errors);
     } catch (err) {
       toast(err.message, "error");
+      if (err.errors) setErrors(err.errors);
     } finally {
       setSaving(false);
     }
@@ -304,37 +415,70 @@ function GenerateModal({ open, onClose, periods, onDone }) {
     <Modal
       open={open}
       onClose={onClose}
-      title="Generate maintenance invoices"
-      subtitle="Bills are created for every active member who has not yet been billed for the selected cycle."
+      size="cycle"
+      title="Create New Bill Cycle"
+      subtitle="Setup a new billing period. You can generate bills after creating the cycle."
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button icon="sparkles" onClick={submit} disabled={saving}>
-            {saving ? "Generating…" : "Generate invoices"}
+          <Button variant="outline" onClick={onClose}>Cancel</Button>
+          <Button onClick={submit} disabled={saving}>
+            {saving ? "Creating…" : "Create Cycle"}
           </Button>
         </>
       }
     >
-      <div className="form-grid">
-        <Field label="Billing cycle">
-          <Select value={period} onChange={(e) => setPeriod(e.target.value)}>
-            {(periods.length ? periods : ["2026-10"]).slice().reverse().map((p) => (
-              <option key={p} value={p}>
-                {new Date(`${p}-01T00:00:00`).toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Field label="Due date">
-          <Input type="date" value={due} onChange={(e) => setDue(e.target.value)} />
-        </Field>
-      </div>
-      <div className="info-box">
-        <Icon name="shield" size={16} />
-        <p>
-          Charges are calculated from each unit's type and parking allotment — maintenance, water, sinking fund and
-          security. Existing invoices are never duplicated.
-        </p>
+      <div className="bill-cycle">
+        <div className="form-grid">
+          <Field label="Cycle Name" className="span-2">
+            <Input placeholder="e.g. October 2024 Maintenance" value={form.cycleName} onChange={update("cycleName")} />
+          </Field>
+          <Field label="Year">
+            <Select value={form.year} onChange={update("year")}>
+              {["2024", "2025", "2026", "2027", "2028"].map((y) => (
+                <option key={y} value={y}>{y}</option>
+              ))}
+            </Select>
+          </Field>
+          <Field label="Bill Date">
+            <Input type="date" value={form.billDate} onChange={update("billDate")} />
+          </Field>
+          <Field label="Period Start">
+            <Input type="date" value={form.periodStart} onChange={update("periodStart")} />
+          </Field>
+          <Field label="Period End">
+            <Input type="date" value={form.periodEnd} onChange={update("periodEnd")} />
+          </Field>
+          <Field label="Payment Due Date" className="span-2">
+            <Input type="date" value={form.dueDate} onChange={update("dueDate")} />
+          </Field>
+        </div>
+        <div className="import-excel">
+          <p>Optional charge sheet. Columns: <strong>Unit</strong>, Maintenance, Water &amp; Sewage, Parking, Sinking Fund, Security, Other. Skip the file to bill every active member.</p>
+          <div className="import-excel-actions">
+            <a className="btn btn-ghost btn-sm" href="/api/invoices/import-template">
+              <Icon name="download" size={15} />
+              <span>Download template</span>
+            </a>
+            <button type="button" className="file-picker" onClick={() => fileRef.current?.click()}>
+              <span className="file-picker-btn">Choose file</span>
+              <em>{file ? file.name : "XLSX, XLS or CSV · max 5 MB"}</em>
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              hidden
+              accept=".xlsx,.xls,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+              onChange={(e) => pickFile(e.target.files?.[0])}
+            />
+          </div>
+          {errors.length ? (
+            <ul className="import-excel-errors">
+              {errors.slice(0, 6).map((item, idx) => (
+                <li key={`${item.line || item.unit || idx}-${item.error}`}>{item.line ? `Row ${item.line}: ` : ""}{item.error}</li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
     </Modal>
   );

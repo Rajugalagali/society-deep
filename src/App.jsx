@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import { ToastProvider } from "./components/UI";
 import { RoleProvider, useRole } from "./RoleContext";
+import { ThemeProvider } from "./ThemeContext";
 import Login from "./pages/Login";
 import Overview from "./pages/Overview";
 import Members from "./pages/Members";
@@ -63,6 +64,7 @@ function Guest({ children }) {
 
 export default function App() {
   return (
+    <ThemeProvider>
     <RoleProvider>
       <ToastProvider>
         <BrowserRouter>
@@ -123,5 +125,6 @@ export default function App() {
         </BrowserRouter>
       </ToastProvider>
     </RoleProvider>
+    </ThemeProvider>
   );
 }

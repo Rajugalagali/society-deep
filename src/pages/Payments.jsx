@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { downloadCsv, fmtDate, inr, useFetch } from "../utils";
+import { downloadCsv, fmtDate, fmtDateDMY, inr, useFetch } from "../utils";
 import { apiSend, downloadPaymentReceipt } from "../api";
 import { useRole } from "../RoleContext";
 import Icon from "../components/Icons";
@@ -8,6 +8,7 @@ import {
   Badge,
   Button,
   Card,
+  DateRangeModal,
   EmptyState,
   Field,
   Input,
@@ -34,6 +35,7 @@ export default function Payments() {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [recordOpen, setRecordOpen] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
   const [page, setPage] = useState(0);
   const toast = useToast();
   const { data, loading, reload } = useFetch("/api/payments");
@@ -78,24 +80,35 @@ export default function Payments() {
   const thisMonth = all.filter((p) => p.date.startsWith("2026-10"));
   const avg = all.length ? Math.round(total / all.length) : 0;
 
-  const exportPayments = () => {
-    if (!rows.length) return;
+  const exportPayments = (from, to) => {
+    const list = all.filter((p) => {
+      const d = String(p.date || "").slice(0, 10);
+      if (!d) return false;
+      if (from && d < from) return false;
+      if (to && d > to) return false;
+      return true;
+    });
+    if (!list.length) {
+      toast("No payments in that date range", "error");
+      return false;
+    }
     downloadCsv(
-      "deep-kiran-payments.csv",
-      rows.map((p) => ({
+      `deep-kiran-payments-${fmtDateDMY(from)}-to-${fmtDateDMY(to)}.csv`,
+      list.map((p) => ({
         Payment: p.id,
         Member: p.memberName,
         Unit: p.unit,
         Invoice: p.invoiceId,
         Period: p.periodLabel,
         Method: p.method,
-        Date: p.date,
+        Date: fmtDateDMY(p.date),
         Reference: p.reference,
         Amount: p.amount,
         Status: p.status,
       }))
     );
-    toast("Payment ledger exported");
+    toast(`Exported ${list.length} payment${list.length === 1 ? "" : "s"}`);
+    return true;
   };
 
   return (
@@ -105,7 +118,7 @@ export default function Payments() {
         title="Payments"
         description={isMember ? "Receipts for maintenance you have paid — download cash slips and digital confirmations." : "Every rupee received across UPI, cards, bank transfers and cash — recorded and traceable."}
       >
-        <Button variant="outline" icon="download" onClick={exportPayments}>Export ledger</Button>
+        <Button variant="outline" icon="download" onClick={() => setExportOpen(true)}>Export ledger</Button>
         <Button icon="plus" onClick={() => setRecordOpen(true)}>Record payment</Button>
       </PageHeader>
 
@@ -231,6 +244,18 @@ export default function Payments() {
           )}
         </div>
       </div>
+
+      {exportOpen && (
+        <DateRangeModal
+          dates={all.map((p) => p.date)}
+          title="Export ledger"
+          copy="Payments from {from} to {to} will be exported."
+          onClose={() => setExportOpen(false)}
+          onExport={(from, to) => {
+            if (exportPayments(from, to)) setExportOpen(false);
+          }}
+        />
+      )}
 
       <RecordPaymentModal
         open={recordOpen}

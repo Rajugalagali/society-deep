@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiGet, apiSend } from "../api";
 import { useRole } from "../RoleContext";
+import { useTheme } from "../ThemeContext";
 import Icon from "../components/Icons";
 
 const FEATURES = [
@@ -43,6 +44,7 @@ function LogoMark({ src, name }) {
 export default function Login() {
   const navigate = useNavigate();
   const { authed, login } = useRole();
+  const { preference, mode, setPreference } = useTheme();
   const [brand, setBrand] = useState({ name: "Deep-Kiran Society", logo: "" });
   const [demos, setDemos] = useState(FALLBACK_DEMOS);
   const [email, setEmail] = useState("");
@@ -52,7 +54,6 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [picked, setPicked] = useState("");
-  const [theme, setTheme] = useState("light");
 
   useEffect(() => {
     if (authed) navigate("/", { replace: true });
@@ -86,18 +87,18 @@ export default function Login() {
   };
 
   return (
-    <div className={`login-page ${theme === "dark" ? "is-dark" : ""}`}>
+    <div className={`login-page ${mode === "dark" ? "is-dark" : ""}`}>
       <div className="login-top">
         <div className="login-tools">
           <button type="button" className="login-chip"><Icon name="globe" size={14} /> English</button>
           <div className="login-theme">
-            <button type="button" className={theme === "light" ? "on" : ""} onClick={() => setTheme("light")}>
+            <button type="button" className={preference === "light" ? "on" : ""} onClick={() => setPreference("light")}>
               <Icon name="sun" size={13} /> Light
             </button>
-            <button type="button" className={theme === "dark" ? "on" : ""} onClick={() => setTheme("dark")}>
+            <button type="button" className={preference === "dark" ? "on" : ""} onClick={() => setPreference("dark")}>
               <Icon name="moon" size={13} /> Dark
             </button>
-            <button type="button" className={theme === "auto" ? "on" : ""} onClick={() => setTheme("light")}>
+            <button type="button" className={preference === "auto" ? "on" : ""} onClick={() => setPreference("auto")}>
               <Icon name="settings" size={13} /> Auto
             </button>
           </div>
