@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { apiSend } from "../api";
+import { apiSend, readFileAsDataUrl } from "../api";
 import { fmtDate, useFetch } from "../utils";
 import { useRole } from "../RoleContext";
 import Icon from "../components/Icons";
@@ -252,14 +252,33 @@ function RaiseComplaintModal({ role, onClose, onCreated }) {
     description: "",
   });
   const [saving, setSaving] = useState(false);
+  const [photos, setPhotos] = useState([]);
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const current = members.find((m) => m.id === form.memberId);
+
+  const pickPhotos = async (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    const images = files.filter((f) => f.type.startsWith("image/"));
+    if (images.length !== files.length) toast("Only image files can be attached", "error");
+    const room = Math.max(0, 4 - photos.length);
+    if (images.length > room) toast("You can attach up to 4 photos", "error");
+    try {
+      const added = await Promise.all(images.slice(0, room).map(readFileAsDataUrl));
+      setPhotos((list) => [...list, ...added]);
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  };
+
+  const removePhoto = (index) => setPhotos((list) => list.filter((_, i) => i !== index));
 
   const submit = async (e) => {
     e.preventDefault();
     setSaving(true);
     try {
-      await apiSend("/api/complaints", form);
+      await apiSend("/api/complaints", { ...form, photos: photos.length ? photos : undefined });
       onCreated();
     } catch (err) {
       toast(err.message, "error");
@@ -316,6 +335,30 @@ function RaiseComplaintModal({ role, onClose, onCreated }) {
         <Field label="Describe the issue" className="span-2">
           <textarea className="input textarea" rows="4" placeholder="Add details that will help the team respond faster" value={form.description} onChange={set("description")} />
         </Field>
+        <Field label="Photos (up to 4)" className="span-2">
+          <input type="file" className="input" accept="image/*" multiple onChange={pickPhotos} />
+          {photos.length > 0 && (
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
+              {photos.map((p, i) => (
+                <div key={`${p.name}-${i}`} style={{ position: "relative" }}>
+                  <img
+                    src={p.dataUrl}
+                    alt={p.name}
+                    style={{ width: 72, height: 72, objectFit: "cover", borderRadius: 8, border: "1px solid var(--line)" }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removePhoto(i)}
+                    title="Remove photo"
+                    style={{ position: "absolute", top: -6, right: -6, width: 22, height: 22, borderRadius: "50%", border: "none", cursor: "pointer", background: "#c0392b", color: "#fff", lineHeight: 1 }}
+                  >
+                    ×
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </Field>
       </form>
     </Modal>
   );
@@ -351,6 +394,20 @@ function ComplaintModal({ complaint, role, onClose, onUpdate, onDelete }) {
       </div>
 
       <p className="complaint-desc">{complaint.description || "No additional details were provided."}</p>
+
+      {Array.isArray(complaint.photos) && complaint.photos.length > 0 && (
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "12px 0" }}>
+          {complaint.photos.map((p, i) => (
+            <a key={`${p.url}-${i}`} href={p.url} target="_blank" rel="noreferrer">
+              <img
+                src={p.url}
+                alt={p.name || `Complaint photo ${i + 1}`}
+                style={{ width: 96, height: 96, objectFit: "cover", borderRadius: 8, border: "1px solid var(--line)" }}
+              />
+            </a>
+          ))}
+        </div>
+      )}
 
       <div className="complaint-meta">
         <div><span>Assigned to</span><strong>{complaint.assignedTo || "Not assigned"}</strong></div>

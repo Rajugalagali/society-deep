@@ -1,0 +1,11 @@
+{
+  "id": "2026-12-05T16-44-12-702Z-03c1",
+  "createdAt": "2026-12-05T16:44:12.744Z",
+  "note": "safety snapshot after storage migration",
+  "files": [
+    "db.json"
+  ],
+  "sizeBytes": 717842,
+  "size": "701 KB",
+  "includesUploads": true
+}

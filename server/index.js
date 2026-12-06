@@ -2,6 +2,9 @@ const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const { load, persist, periodLabel } = require("./data");
+const storage = require("./storage");
+
+storage.ensureDirs();
 
 const app = express();
 app.use(express.json({ limit: "32mb" }));
@@ -15,6 +18,27 @@ const scopedMemberId = (req) => ROLE_MEMBER_IDS[String(req.get("X-Role") || "").
 
 function save() {
   persist(db);
+}
+
+function safeHeaderFilename(input, fallback = "download") {
+  const ascii = String(input || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E]/g, "-")
+    .replace(/[/\\?%*:|"<>]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+  return ascii || fallback;
+}
+
+function nextSequentialId(collection, prefix, start) {
+  const pattern = new RegExp(`^${prefix}-(\\d+)$`);
+  let max = Number(start) - 1;
+  (collection || []).forEach((item) => {
+    const match = pattern.exec(String(item?.id || ""));
+    if (match) max = Math.max(max, Number(match[1]));
+  });
+  return `${prefix}-${max + 1}`;
 }
 
 const AUDIT_ACTORS = {
@@ -429,7 +453,7 @@ function issuePaymentReceipt(payment, extraFile) {
 
   if (extraFile?.dataUrl) {
     try {
-      const slip = saveReceipt(extraFile);
+      const slip = saveReceipt(extraFile, "payments");
       payment.slipUrl = slip.url;
       payment.slipName = slip.name;
       payment.slipMime = slip.type;
@@ -679,12 +703,26 @@ app.get("/api/members/:id", (req, res) => {
 });
 
 app.post("/api/members", (req, res) => {
-  const { name, unit, unitType, type, email, phone, familyMembers, parking } = req.body;
+  const { name, unit, unitType, type, email, phone, familyMembers, parking, photo } = req.body;
   if (!name || !unit) return res.status(400).json({ error: "Name and unit are required" });
   if (db.members.some((m) => m.unit.toLowerCase() === String(unit).toLowerCase())) {
     return res.status(409).json({ error: `Unit ${unit} is already registered` });
   }
-  const nextId = `M-${1001 + db.members.length}`;
+  let savedPhoto = null;
+  if (photo) {
+    try {
+      savedPhoto = storage.saveUpload({
+        file: photo,
+        category: "residents",
+        allowed: storage.IMAGE_MIMES,
+        maxBytes: 2 * 1024 * 1024,
+        label: "Photo",
+      });
+    } catch (err) {
+      return res.status(err.status || 400).json({ error: err.message });
+    }
+  }
+  const nextId = nextSequentialId(db.members, "M", 1001);
   const member = {
     id: nextId,
     name,
@@ -700,6 +738,10 @@ app.post("/api/members", (req, res) => {
     familyMembers: Number(familyMembers) || 1,
     parking: Boolean(parking),
     pets: false,
+    photoUrl: savedPhoto ? savedPhoto.url : null,
+    photoName: savedPhoto ? savedPhoto.name : null,
+    photoType: savedPhoto ? savedPhoto.mime : null,
+    photoSize: savedPhoto ? savedPhoto.bytes : 0,
   };
   db.members.push(member);
   save();
@@ -1249,7 +1291,7 @@ app.get("/api/payments/:id/receipt", (req, res) => {
   res.setHeader("Content-Type", "application/pdf");
   res.setHeader(
     "Content-Disposition",
-    `attachment; filename="${String(payment.receiptName || `${payment.id}-cash-receipt.pdf`).replace(/[/\\?%*:|"<>]/g, "-")}"`
+    `attachment; filename="${safeHeaderFilename(payment.receiptName || `${payment.id}-cash-receipt.pdf`, `${payment.id}-cash-receipt.pdf`)}"`
   );
   res.sendFile(filePath);
 });
@@ -1408,14 +1450,27 @@ app.get("/api/complaints", (req, res) => {
 });
 
 app.post("/api/complaints", (req, res) => {
-  const { memberId, category, title, description, priority } = req.body;
+  const { memberId, category, title, description, priority, photos } = req.body;
   const member = memberById(memberId);
   if (!member) return res.status(400).json({ error: "A valid member is required" });
   if (!title) return res.status(400).json({ error: "Complaint title is required" });
+  let savedPhotos = [];
+  try {
+    savedPhotos = storage.saveUploads({
+      files: photos,
+      category: "complaints",
+      allowed: storage.IMAGE_MIMES,
+      maxBytes: 5 * 1024 * 1024,
+      label: "Photo",
+      limit: 4,
+    });
+  } catch (err) {
+    return res.status(err.status || 400).json({ error: err.message });
+  }
   const due = new Date();
   due.setDate(due.getDate() + (priority === "Urgent" ? 1 : priority === "High" ? 3 : 5));
   const complaint = {
-    id: `CMP-${2001 + db.complaints.length}`,
+    id: nextSequentialId(db.complaints, "CMP", 2001),
     memberId,
     unit: member.unit,
     memberName: member.name,
@@ -1431,6 +1486,7 @@ app.post("/api/complaints", (req, res) => {
     rating: null,
     updatedAt: today(),
     comments: 0,
+    photos: savedPhotos.map((p) => ({ name: p.name, url: p.url, type: p.mime, size: p.bytes })),
   };
   db.complaints.push(complaint);
   save();
@@ -1458,6 +1514,7 @@ app.delete("/api/complaints/:id", (req, res) => {
   const idx = db.complaints.findIndex((c) => c.id === req.params.id);
   if (idx === -1) return res.status(404).json({ error: "Complaint not found" });
   const [removed] = db.complaints.splice(idx, 1);
+  if (Array.isArray(removed.photos)) storage.deleteUploads(removed.photos);
   save();
   res.json({ ok: true, removed });
 });
@@ -1476,10 +1533,24 @@ app.get("/api/notices", (req, res) => {
 });
 
 app.post("/api/notices", (req, res) => {
-  const { title, body, category, audience, pinned, attachment } = req.body;
+  const { title, body, category, audience, pinned, attachment, attachmentFile } = req.body;
   if (!title || !body) return res.status(400).json({ error: "Title and message are required" });
+  let savedAttachment = null;
+  if (attachmentFile) {
+    try {
+      savedAttachment = storage.saveUpload({
+        file: attachmentFile,
+        category: "notices",
+        allowed: storage.DEFAULT_ALLOWED,
+        maxBytes: 10 * 1024 * 1024,
+        label: "Attachment",
+      });
+    } catch (err) {
+      return res.status(err.status || 400).json({ error: err.message });
+    }
+  }
   const notice = {
-    id: `NTC-${1008 + db.notices.length - 7}`,
+    id: nextSequentialId(db.notices, "NTC", 1001),
     title,
     body,
     category: category || "General",
@@ -1489,7 +1560,10 @@ app.post("/api/notices", (req, res) => {
     pinned: Boolean(pinned),
     readCount: 0,
     totalMembers: db.members.length,
-    attachment: attachment || null,
+    attachment: savedAttachment ? savedAttachment.name : (attachment || null),
+    attachmentUrl: savedAttachment ? savedAttachment.url : null,
+    attachmentType: savedAttachment ? savedAttachment.mime : null,
+    attachmentSize: savedAttachment ? savedAttachment.bytes : 0,
   };
   db.notices.unshift(notice);
   save();
@@ -1500,6 +1574,7 @@ app.delete("/api/notices/:id", (req, res) => {
   const index = db.notices.findIndex((n) => n.id === req.params.id);
   if (index === -1) return res.status(404).json({ error: "Notice not found" });
   const [removed] = db.notices.splice(index, 1);
+  if (removed.attachmentUrl) storage.deleteUpload(removed.attachmentUrl);
   save();
   res.json({ ok: true, id: removed.id });
 });
@@ -1536,7 +1611,7 @@ app.post("/api/visitors", (req, res) => {
   const { name, unit, purpose, phone, vehicle, expected } = req.body;
   if (!name || !unit) return res.status(400).json({ error: "Visitor name and unit are required" });
   const visitor = {
-    id: `VIS-${3001 + db.visitors.length}`,
+    id: nextSequentialId(db.visitors, "VIS", 3001),
     name,
     unit,
     purpose: purpose || "Guest",
@@ -1714,12 +1789,16 @@ function makePdfBuffer(lines) {
 
 function docFilePath(doc) {
   if (!doc?.url) return null;
-  return path.join(DOC_DIR, path.basename(doc.url));
+  try {
+    return storage.resolveUpload(doc.url);
+  } catch {
+    return null;
+  }
 }
 
 function downloadName(doc) {
   const raw = doc.fileName || `${doc.name}.${doc.type || "pdf"}`;
-  return String(raw).replace(/[/\\?%*:|"<>]/g, "-");
+  return safeHeaderFilename(raw, `${doc.id || "document"}.${doc.type || "pdf"}`);
 }
 
 function canAccessDocument(req, doc) {
@@ -1735,47 +1814,27 @@ function saveDocumentFile(file) {
     error.status = 400;
     throw error;
   }
-  const { name = "document", type = "", dataUrl = "" } = file;
-  const ext = DOC_TYPES[type];
-  if (!ext) {
-    const error = new Error("File must be a PDF, DOC, DOCX, XLS or XLSX");
-    error.status = 400;
-    throw error;
-  }
-  const match = /^data:([^;]+);base64,(.+)$/.exec(String(dataUrl));
-  if (!match) {
-    const error = new Error("File could not be read");
-    error.status = 400;
-    throw error;
-  }
-  const buffer = Buffer.from(match[2], "base64");
-  if (!buffer.length) {
-    const error = new Error("File is empty");
-    error.status = 400;
-    throw error;
-  }
-  if (buffer.length > MAX_DOC_BYTES) {
-    const error = new Error("File must be 10 MB or smaller");
-    error.status = 400;
-    throw error;
-  }
-  fs.mkdirSync(DOC_DIR, { recursive: true });
-  const safeName = String(name).replace(/[^a-zA-Z0-9._-]/g, "_").slice(-80) || `document.${ext}`;
-  const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
-  fs.writeFileSync(path.join(DOC_DIR, fileName), buffer);
+  const stored = storage.saveUpload({
+    file,
+    category: "documents",
+    allowed: Object.keys(DOC_TYPES),
+    maxBytes: MAX_DOC_BYTES,
+    label: "File",
+  });
   return {
-    fileName: String(name),
-    type: ext,
-    mime: type,
-    size: formatBytes(buffer.length),
-    bytes: buffer.length,
-    url: `/uploads/${fileName}`,
+    fileName: stored.name,
+    type: stored.type,
+    mime: stored.mime,
+    size: stored.size,
+    bytes: stored.bytes,
+    url: stored.url,
   };
 }
 
 function ensureSeedDocumentFiles() {
   if (!Array.isArray(db.documents)) return;
-  fs.mkdirSync(DOC_DIR, { recursive: true });
+  const seedDir = path.join(storage.UPLOAD_ROOT, "documents");
+  fs.mkdirSync(seedDir, { recursive: true });
   let changed = false;
   db.documents = db.documents.map((doc) => {
     const existing = docFilePath(doc);
@@ -1791,7 +1850,7 @@ function ensureSeedDocumentFiles() {
         ]);
     const ext = isSheet ? "xlsx" : "pdf";
     const fileName = `${doc.id}-${String(doc.name).replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 40)}.${ext}`;
-    fs.writeFileSync(path.join(DOC_DIR, fileName), buffer);
+    fs.writeFileSync(path.join(seedDir, fileName), buffer);
     changed = true;
     return {
       ...doc,
@@ -1802,7 +1861,7 @@ function ensureSeedDocumentFiles() {
       fileName: `${doc.name}.${ext}`,
       size: formatBytes(buffer.length),
       bytes: buffer.length,
-      url: `/uploads/${fileName}`,
+      url: `/uploads/documents/${fileName}`,
     };
   });
   if (changed) save();
@@ -1886,8 +1945,7 @@ app.post("/api/documents", (req, res) => {
 });
 
 function removeStoredFile(doc) {
-  const filePath = docFilePath(doc);
-  if (filePath && fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  if (doc?.url) storage.deleteUpload(doc.url);
 }
 
 app.patch("/api/documents/:id", (req, res) => {
@@ -2523,36 +2581,16 @@ const LOGO_TYPES = {
 };
 const MAX_LOGO_BYTES = 2 * 1024 * 1024;
 
-function saveLogo(file) {
+function saveLogo(file, category = "misc") {
   if (!file) return null;
-  const { name = "logo", type = "", dataUrl = "" } = file;
-  if (!LOGO_TYPES[type]) {
-    const error = new Error("Logo must be a JPEG, PNG, JPG or SVG file");
-    error.status = 400;
-    throw error;
-  }
-  const match = /^data:([^;]+);base64,(.+)$/.exec(String(dataUrl));
-  if (!match) {
-    const error = new Error("Logo file could not be read");
-    error.status = 400;
-    throw error;
-  }
-  const buffer = Buffer.from(match[2], "base64");
-  if (!buffer.length) {
-    const error = new Error("Logo file is empty");
-    error.status = 400;
-    throw error;
-  }
-  if (buffer.length > MAX_LOGO_BYTES) {
-    const error = new Error("Logo must be 2 MB or smaller");
-    error.status = 400;
-    throw error;
-  }
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-  const safeName = String(name).replace(/[^a-zA-Z0-9._-]/g, "_").slice(-80) || "logo";
-  const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
-  fs.writeFileSync(path.join(UPLOAD_DIR, fileName), buffer);
-  return { name: String(name), type, size: buffer.length, url: `/uploads/${fileName}` };
+  const stored = storage.saveUpload({
+    file,
+    category,
+    allowed: Object.keys(LOGO_TYPES),
+    maxBytes: MAX_LOGO_BYTES,
+    label: "Logo",
+  });
+  return { name: stored.name, type: stored.mime, size: stored.bytes, url: stored.url };
 }
 
 function initialsFrom(name = "") {
@@ -3476,34 +3514,15 @@ function campaignStatus(campaign, now = today()) {
 
 function saveCreative(file) {
   if (!file) return null;
-  const { name = "creative", type = "", dataUrl = "" } = file;
-  if (!AD_IMAGE_TYPES[type]) {
-    const error = new Error("Creative must be a JPG, PNG, WEBP or GIF file");
-    error.status = 400;
-    throw error;
-  }
-  const match = /^data:([^;]+);base64,(.+)$/.exec(String(dataUrl));
-  if (!match) {
-    const error = new Error("Creative file could not be read");
-    error.status = 400;
-    throw error;
-  }
-  const buffer = Buffer.from(match[2], "base64");
-  if (buffer.length < 20 * 1024) {
-    const error = new Error("Creative must be at least 20 KB");
-    error.status = 400;
-    throw error;
-  }
-  if (buffer.length > MAX_AD_BYTES) {
-    const error = new Error("Creative must be 20 MB or smaller");
-    error.status = 400;
-    throw error;
-  }
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-  const safeName = String(name).replace(/[^a-zA-Z0-9._-]/g, "_").slice(-80) || "creative";
-  const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
-  fs.writeFileSync(path.join(UPLOAD_DIR, fileName), buffer);
-  return { name: String(name), type, size: buffer.length, url: `/uploads/${fileName}` };
+  const stored = storage.saveUpload({
+    file,
+    category: "misc",
+    allowed: Object.keys(AD_IMAGE_TYPES),
+    maxBytes: MAX_AD_BYTES,
+    minBytes: 20 * 1024,
+    label: "Creative",
+  });
+  return { name: stored.name, type: stored.mime, size: stored.bytes, url: stored.url };
 }
 
 function adsSocieties() {
@@ -4103,40 +4122,20 @@ const RECEIPT_TYPES = {
 };
 const MAX_RECEIPT_BYTES = 5 * 1024 * 1024;
 
-const saveReceipt = (receipt) => {
+const saveReceipt = (receipt, category = "misc") => {
   if (!receipt) return null;
-  const { name = "receipt", type = "", dataUrl = "" } = receipt;
-  if (!RECEIPT_TYPES[type]) {
-    const error = new Error("Receipt must be a JPG, PNG, WEBP, GIF or PDF file");
-    error.status = 400;
-    throw error;
-  }
-  const match = /^data:([^;]+);base64,(.+)$/.exec(String(dataUrl));
-  if (!match) {
-    const error = new Error("Receipt file could not be read");
-    error.status = 400;
-    throw error;
-  }
-  const buffer = Buffer.from(match[2], "base64");
-  if (!buffer.length) {
-    const error = new Error("Receipt file is empty");
-    error.status = 400;
-    throw error;
-  }
-  if (buffer.length > MAX_RECEIPT_BYTES) {
-    const error = new Error("Receipt must be 5 MB or smaller");
-    error.status = 400;
-    throw error;
-  }
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-  const safeName = String(name).replace(/[^a-zA-Z0-9._-]/g, "_").slice(-80) || "receipt";
-  const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${safeName}`;
-  fs.writeFileSync(path.join(UPLOAD_DIR, fileName), buffer);
+  const stored = storage.saveUpload({
+    file: receipt,
+    category,
+    allowed: Object.keys(RECEIPT_TYPES),
+    maxBytes: MAX_RECEIPT_BYTES,
+    label: "Receipt",
+  });
   return {
-    name: String(name),
-    type,
-    size: buffer.length,
-    url: `/uploads/${fileName}`,
+    name: stored.name,
+    type: stored.mime,
+    size: stored.bytes,
+    url: stored.url,
     uploadedAt: today(),
   };
 };
@@ -4222,7 +4221,7 @@ app.post("/api/expenses", (req, res) => {
 
   let savedReceipt = null;
   try {
-    savedReceipt = saveReceipt(receipt);
+    savedReceipt = saveReceipt(receipt, "expenses");
   } catch (err) {
     if (account) account.balance = (Number(account.balance) || 0) + total;
     return res.status(err.status || 400).json({ error: err.message });
@@ -4256,12 +4255,7 @@ app.post("/api/expenses", (req, res) => {
 
 const removeReceiptFile = (receipt) => {
   if (!receipt?.url) return;
-  const fileName = path.basename(receipt.url);
-  try {
-    fs.unlinkSync(path.join(UPLOAD_DIR, fileName));
-  } catch (err) {
-    if (err.code !== "ENOENT") console.warn("Could not remove receipt file:", err.message);
-  }
+  storage.deleteUpload(receipt.url);
 };
 
 const claimBody = (body, current) => {
@@ -4354,7 +4348,7 @@ app.patch("/api/expenses/:id", (req, res) => {
     if (body.receipt) {
       let saved = null;
       try {
-        saved = saveReceipt(body.receipt);
+        saved = saveReceipt(body.receipt, "expenses");
       } catch (err) {
         return res.status(err.status || 400).json({ error: err.message });
       }
@@ -4399,7 +4393,7 @@ app.patch("/api/expenses/:id", (req, res) => {
     }
     if (body.receipt) {
       try {
-        claim.receipt = saveReceipt(body.receipt) || claim.receipt;
+        claim.receipt = saveReceipt(body.receipt, "expenses") || claim.receipt;
       } catch (err) {
         return res.status(err.status || 400).json({ error: err.message });
       }
@@ -4825,7 +4819,7 @@ app.patch("/api/profile", (req, res) => {
   let avatarName;
   if (photo) {
     try {
-      const saved = saveLogo(photo);
+      const saved = saveLogo(photo, "residents");
       avatarUrl = saved.url;
       avatarName = saved.name;
     } catch (err) {
@@ -5621,6 +5615,74 @@ app.get("/api/payment-qr", (req, res) => {
       primary: Boolean(a.primary),
     })),
   });
+});
+
+const UPLOAD_ROLES = new Set(["admin", "superadmin", "chairman", "accountant", "secretary", "maintenance", "security"]);
+const BACKUP_ROLES = new Set(["admin", "superadmin", "chairman"]);
+
+function roleKeyOf(req) {
+  return String(req.get("X-Role") || "admin").toLowerCase();
+}
+
+function guardRoles(req, res, roles) {
+  if (roles.has(roleKeyOf(req))) return true;
+  res.status(403).json({ error: "You do not have permission for this action" });
+  return false;
+}
+
+app.post("/api/uploads", (req, res) => {
+  if (!guardRoles(req, res, UPLOAD_ROLES)) return;
+  try {
+    const category = req.body?.category;
+    const files = Array.isArray(req.body?.files) ? req.body.files : req.body?.file ? [req.body.file] : [];
+    const saved = storage.saveUploads({ files, category, label: "File", limit: 10 });
+    if (!saved.length) return res.status(400).json({ error: "Choose at least one file to upload" });
+    res.status(201).json({ files: saved });
+  } catch (err) {
+    res.status(err.status || 400).json({ error: err.message || "Upload failed" });
+  }
+});
+
+app.delete("/api/uploads", (req, res) => {
+  if (!guardRoles(req, res, UPLOAD_ROLES)) return;
+  const url = req.body?.url || req.query.url;
+  const removed = storage.deleteUpload(url);
+  res.json({ ok: removed, url });
+});
+
+app.get("/api/backups", (req, res) => {
+  if (!guardRoles(req, res, BACKUP_ROLES)) return;
+  res.json({ backups: storage.listBackups() });
+});
+
+app.post("/api/backups", (req, res) => {
+  if (!guardRoles(req, res, BACKUP_ROLES)) return;
+  try {
+    const backup = storage.createBackup(req.body?.note || "");
+    res.status(201).json({ backup, backups: storage.listBackups() });
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message || "Backup failed" });
+  }
+});
+
+app.get("/api/backups/:id/download", (req, res) => {
+  if (!guardRoles(req, res, BACKUP_ROLES)) return;
+  try {
+    const archive = storage.backupArchivePath(req.params.id);
+    res.download(archive, safeHeaderFilename(`deep-kiran-backup-${req.params.id}.tar.gz`, "deep-kiran-backup.tar.gz"));
+  } catch (err) {
+    res.status(err.status || 500).json({ error: err.message || "Backup is not available" });
+  }
+});
+
+app.delete("/api/backups/:id", (req, res) => {
+  if (!guardRoles(req, res, BACKUP_ROLES)) return;
+  try {
+    storage.deleteBackup(req.params.id);
+    res.json({ ok: true, backups: storage.listBackups() });
+  } catch (err) {
+    res.status(err.status || 404).json({ error: err.message || "Backup not found" });
+  }
 });
 
 const distPath = require("path").join(__dirname, "..", "dist");

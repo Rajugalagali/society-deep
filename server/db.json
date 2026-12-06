@@ -24930,6 +24930,226 @@
   ],
   "auditLogs": [
     {
+      "id": "AUD-1796491569194",
+      "at": "2026-12-05T17:26:09.194Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Document downloaded",
+      "entity": "DOC-1795361222166-fgmy",
+      "detail": "Payment receipt TXN204836 — Arjun Chopra",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796491546044",
+      "at": "2026-12-05T17:25:46.044Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Document downloaded",
+      "entity": "DOC-1794587107961",
+      "detail": "Test upload from API (edited)",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796491389599",
+      "at": "2026-12-05T17:23:09.599Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Document downloaded",
+      "entity": "DOC-3",
+      "detail": "AGM minutes — September 2026",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796491389042",
+      "at": "2026-12-05T17:23:09.043Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Document downloaded",
+      "entity": "DOC-3",
+      "detail": "AGM minutes — September 2026",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796489551243",
+      "at": "2026-12-05T16:52:31.243Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Document downloaded",
+      "entity": "DOC-1795361222166-fgmy",
+      "detail": "Payment receipt TXN204836 — Arjun Chopra",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796489052748",
+      "at": "2026-12-05T16:44:12.748Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "backups created",
+      "entity": "backups",
+      "detail": "note: safety snapshot after storage migration",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796489052661",
+      "at": "2026-12-05T16:44:12.661Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "uploads updated",
+      "entity": "uploads",
+      "detail": "DELETE /api/uploads",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488955727",
+      "at": "2026-12-05T16:42:35.727Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "members created",
+      "entity": "members",
+      "detail": "name: ZZ Test Photo",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488824199",
+      "at": "2026-12-05T16:40:24.199Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Complaint deleted",
+      "entity": "CMP-2015",
+      "detail": "DELETE /api/complaints/CMP-2015",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488823963",
+      "at": "2026-12-05T16:40:23.963Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Complaint raised",
+      "entity": "complaints",
+      "detail": "title: id-fix verify · memberId: M-1001",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488741674",
+      "at": "2026-12-05T16:39:01.674Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Complaint deleted",
+      "entity": "CMP-2013",
+      "detail": "DELETE /api/complaints/CMP-2013",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488741498",
+      "at": "2026-12-05T16:39:01.498Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Complaint raised",
+      "entity": "complaints",
+      "detail": "title: final cleanup · memberId: M-1001",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488729144",
+      "at": "2026-12-05T16:38:49.144Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Complaint deleted",
+      "entity": "CMP-2014",
+      "detail": "DELETE /api/complaints/CMP-2014",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488702841",
+      "at": "2026-12-05T16:38:22.841Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Complaint deleted",
+      "entity": "CMP-2014",
+      "detail": "DELETE /api/complaints/CMP-2014",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488702676",
+      "at": "2026-12-05T16:38:22.676Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Complaint raised",
+      "entity": "complaints",
+      "detail": "title: cleanup test · memberId: M-1001",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488677533",
+      "at": "2026-12-05T16:37:57.533Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Notice deleted",
+      "entity": "NTC-1007",
+      "detail": "DELETE /api/notices/NTC-1007",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488677489",
+      "at": "2026-12-05T16:37:57.489Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Complaint deleted",
+      "entity": "CMP-2014",
+      "detail": "DELETE /api/complaints/CMP-2014",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488668244",
+      "at": "2026-12-05T16:37:48.244Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "backups created",
+      "entity": "backups",
+      "detail": "note: api test",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488663507",
+      "at": "2026-12-05T16:37:43.507Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "Notice published",
+      "entity": "notices",
+      "detail": "title: Test notice file",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488663449",
+      "at": "2026-12-05T16:37:43.450Z",
+      "actor": "Arjun Chopra",
+      "role": "Resident",
+      "action": "Complaint raised",
+      "entity": "complaints",
+      "detail": "title: Test leak with photo · memberId: M-1001",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796488654066",
+      "at": "2026-12-05T16:37:34.066Z",
+      "actor": "Aarav Sharma",
+      "role": "Society Admin",
+      "action": "uploads created",
+      "entity": "uploads",
+      "detail": "POST /api/uploads",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": "AUD-1796372945885",
+      "at": "2026-12-04T08:29:05.885Z",
+      "actor": "Console user",
+      "role": "Signed-in user",
+      "action": "System backup created",
+      "entity": "backups",
+      "detail": "DELETE /api/system-update/backups/BK-1003",
+      "ip": "127.0.0.1"
+    },
+    {
       "id": "AUD-1795419265708",
       "at": "2026-11-23T07:34:25.708Z",
       "actor": "Aarav Sharma",
@@ -30086,16 +30306,6 @@
       "packageName": ""
     },
     "backups": [
-      {
-        "id": "BK-1003",
-        "fromVersion": "v1.7.0",
-        "toVersion": "v1.7.0",
-        "stamp": "14 Nov 2026, 10:55 am",
-        "displayAt": "14 Nov 2026, 10:55 am",
-        "size": "48.0 MB",
-        "createdAt": "2026-11-14T10:55:04.686Z",
-        "note": "post-ftp"
-      },
       {
         "id": "BK-1002",
         "fromVersion": "v1.7.0",

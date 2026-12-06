@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { downloadCsv, fmtDate, inr, useFetch } from "../utils";
-import { apiSend } from "../api";
+import { apiSend, readFileAsDataUrl } from "../api";
 import { useRole } from "../RoleContext";
 import Icon from "../components/Icons";
 import {
@@ -151,7 +151,7 @@ export default function Members() {
                     <tr key={m.id} onClick={() => setSelected(m.id)}>
                       <td>
                         <div className="cell-person">
-                          <Avatar name={m.name} size={34} />
+                          <Avatar name={m.name} size={34} src={m.photoUrl} />
                           <div>
                             <strong>{m.name}</strong>
                             <span>{m.email}</span>
@@ -330,16 +330,30 @@ function AddMemberModal({ open, onClose, onCreated }) {
     parking: true,
   });
   const [saving, setSaving] = useState(false);
+  const [photo, setPhoto] = useState(null);
 
   const update = (key) => (e) =>
     setForm((f) => ({ ...f, [key]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
+
+  const pickPhoto = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) return toast("Choose an image file", "error");
+    try {
+      setPhoto(await readFileAsDataUrl(file));
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  };
 
   const submit = async (e) => {
     e.preventDefault();
     setSaving(true);
     try {
-      await apiSend("/api/members", form);
+      await apiSend("/api/members", { ...form, photo: photo || undefined });
       setForm({ name: "", unit: "", unitType: "2BHK", type: "Owner", email: "", phone: "", familyMembers: 2, parking: true });
+      setPhoto(null);
       onCreated();
     } catch (err) {
       toast(err.message, "error");
@@ -364,6 +378,12 @@ function AddMemberModal({ open, onClose, onCreated }) {
       }
     >
       <form className="form-grid" onSubmit={submit}>
+        <Field label="Photo (optional)" className="span-2">
+          <div className="cell-person">
+            <Avatar name={form.name || "New member"} size={48} src={photo?.dataUrl} />
+            <input type="file" className="input" accept="image/*" onChange={pickPhoto} />
+          </div>
+        </Field>
         <Field label="Full name" className="span-2">
           <Input required placeholder="e.g. Ananya Deshpande" value={form.name} onChange={update("name")} />
         </Field>
@@ -413,7 +433,7 @@ function MemberDrawer({ memberId, onClose }) {
       ) : data ? (
         <div className="drawer-content">
           <div className="profile-head">
-            <Avatar name={m.name} size={56} />
+            <Avatar name={m.name} size={56} src={m.photoUrl} />
             <div>
               <h3>{m.name}</h3>
               <p>{m.unitType} · {m.area} sq ft · Block {m.block}</p>

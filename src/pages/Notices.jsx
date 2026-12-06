@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { apiSend } from "../api";
+import { apiSend, readFileAsDataUrl } from "../api";
 import { fmtDate, useFetch } from "../utils";
 import { useRole } from "../RoleContext";
 import Icon from "../components/Icons";
@@ -215,13 +215,26 @@ function PublishModal({ onClose, onDone }) {
     pinned: false,
   });
   const [saving, setSaving] = useState(false);
+  const [attachmentFile, setAttachmentFile] = useState(null);
   const set = (key) => (e) =>
     setForm((f) => ({ ...f, [key]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
+
+  const pickAttachment = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) return toast("Attachment must be 10 MB or smaller", "error");
+    try {
+      setAttachmentFile(await readFileAsDataUrl(file));
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  };
 
   const submit = async () => {
     setSaving(true);
     try {
-      await apiSend("/api/notices", form);
+      await apiSend("/api/notices", { ...form, attachmentFile: attachmentFile || undefined });
       onDone();
     } catch (err) {
       toast(err.message, "error");
@@ -262,6 +275,16 @@ function PublishModal({ onClose, onDone }) {
         <Field label="Message" className="span-2">
           <textarea className="input textarea" rows="6" placeholder="Write the announcement for residents" value={form.body} onChange={set("body")} />
         </Field>
+        <Field label="Attachment (optional, PDF or image)" className="span-2">
+          <input type="file" className="input" accept=".pdf,image/*,.doc,.docx,.xls,.xlsx,.csv,.txt" onChange={pickAttachment} />
+          {attachmentFile && (
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
+              <Icon name="receipt" size={14} />
+              <span style={{ fontSize: 13 }}>{attachmentFile.name}</span>
+              <button type="button" className="inline-link" onClick={() => setAttachmentFile(null)}>Remove</button>
+            </div>
+          )}
+        </Field>
         <label className="check-row span-2">
           <input type="checkbox" checked={form.pinned} onChange={set("pinned")} />
           <span>Pin this notice to the top of the board</span>
@@ -297,7 +320,11 @@ function NoticeModal({ notice, onClose, toast, canDelete, onDelete }) {
           <Icon name="receipt" size={16} />
           <p>
             <strong>{notice.attachment}</strong> is attached to this notice.{" "}
-            <button className="inline-link" onClick={() => toast("Attachment download started")}>Download</button>
+            {notice.attachmentUrl ? (
+              <a className="inline-link" href={notice.attachmentUrl} target="_blank" rel="noreferrer">Open attachment</a>
+            ) : (
+              <button className="inline-link" onClick={() => toast("Attachment download started")}>Download</button>
+            )}
           </p>
         </div>
       )}

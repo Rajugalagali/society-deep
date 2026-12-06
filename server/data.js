@@ -1186,7 +1186,15 @@ function load() {
 }
 
 function persist(data) {
-  fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2));
+  const json = JSON.stringify(data, null, 2);
+  const tmp = `${DB_PATH}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  fs.writeFileSync(tmp, json);
+  try {
+    fs.renameSync(tmp, DB_PATH);
+  } catch (err) {
+    try { fs.unlinkSync(tmp); } catch { /* ignore */ }
+    throw err;
+  }
 }
 
-module.exports = { load, persist, periodLabel };
+module.exports = { load, persist, periodLabel, DB_PATH };

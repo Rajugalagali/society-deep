@@ -22,6 +22,44 @@ export default function SystemUpdate() {
   const info = data?.info || {};
   const backups = data?.backups || [];
   const latest = backups[0];
+  const dataBackupFetch = useFetch("/api/backups");
+  const dataBackups = dataBackupFetch.data?.backups || [];
+
+  const createDataBackup = async () => {
+    setBusy("data-backup");
+    try {
+      await apiSend("/api/backups", { note: "manual" });
+      toast("Full backup created — database and uploaded files included");
+      dataBackupFetch.reload(true);
+    } catch (err) {
+      toast(err.message, "error");
+    } finally {
+      setBusy("");
+    }
+  };
+
+  const removeDataBackup = async (id) => {
+    setBusy(`delete-data-${id}`);
+    try {
+      await apiSend(`/api/backups/${encodeURIComponent(id)}`, null, "DELETE");
+      toast("Backup removed");
+      dataBackupFetch.reload(true);
+    } catch (err) {
+      toast(err.message, "error");
+    } finally {
+      setBusy("");
+    }
+  };
+
+  const downloadDataBackup = (id) => {
+    const a = document.createElement("a");
+    a.href = `/api/backups/${encodeURIComponent(id)}/download`;
+    a.download = `deep-kiran-backup-${id}.tar.gz`;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
 
   const run = async (key, fn, ok) => {
     setBusy(key);
@@ -211,6 +249,38 @@ export default function SystemUpdate() {
           </Button>
           <span>Most recent: {latest ? `${latest.stamp} (${latest.size})` : "None"}</span>
         </div>
+      </section>
+
+      <section className="sys-panel sys-backup">
+        <h2><Icon name="shield" size={16} /> Database &amp; Files Backup</h2>
+        <p>A complete snapshot of <code>db.json</code> and every uploaded file, packaged as a downloadable <code>.tar.gz</code> archive.</p>
+        <div className="sys-backup-row">
+          <Button
+            icon="shield"
+            disabled={busy === "data-backup"}
+            onClick={createDataBackup}
+          >
+            {busy === "data-backup" ? "Creating…" : "Create full backup"}
+          </Button>
+          <span>Most recent: {dataBackups[0] ? `${new Date(dataBackups[0].createdAt).toLocaleString()} (${dataBackups[0].size})` : "None"}</span>
+        </div>
+        {dataBackups.length > 0 && (
+          <div style={{ marginTop: 16, display: "grid", gap: 10 }}>
+            {dataBackups.map((b) => (
+              <article key={b.id} className="sys-backup-item">
+                <span className="sys-backup-mark"><Icon name="package" size={16} /></span>
+                <div>
+                  <strong>{b.note || "Full backup"}</strong>
+                  <span><Icon name="clock" size={12} /> {new Date(b.createdAt).toLocaleString()} · {b.size}</span>
+                </div>
+                <Button variant="outline" icon="download" onClick={() => downloadDataBackup(b.id)}>Download</Button>
+                <button type="button" className="icon-btn danger-ghost" title="Delete" disabled={busy === `delete-data-${b.id}`} onClick={() => removeDataBackup(b.id)}>
+                  <Icon name="trash" size={15} />
+                </button>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="sys-panel sys-available">
